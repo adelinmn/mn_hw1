@@ -1,0 +1,45 @@
+1. Markov is coming...
+    -parse_labirinth: simpla citire a unei matrici din fisier
+    -get_adjacency_matrix: am folosit un vector de vecini pentru a obtine numarul nodului din 
+    nord/sud/est/vest -ul nodului curent, apoi parcurgand toate elementele labirintului am verificat cu 
+    ajutorul bitilor din codificare daca exista legatura(nu e perete) intre elememt si fiecare dintre 
+    vecinii sai, setand astfel matricea de adiacenta. Am luat la inceput separat cazurile de pe conturul labirintului 
+    care ar fi putut avea  vecini(win sau lose) in afara dimensiunilor acestuia.
+    -get_link_matrix: se imparte fiecare linie a matricei de adiacenta la suma tuturor elem
+    de pe linia respectiva pentru a se obtine matricea de legaturi stocastica
+    -get_jacobi_parameters: G = matricea de legaturi fara coloanele si liniile pentru win si lose state, 
+    c = coloana pentru win state din matricea de legaturi
+    -perform_iterative: aplicarea metodei Jacobi
+    -heuristic_greedy: dfs la care se iau vecinii in ordinea descrescatoare a probabilitatilor(vecinul 
+    nevizitat cu cea mai mare probabilitate) din vectorul de probabilitati calculat cu Jacobi
+    -decode_path: se transforma indicii nodurilor din path in linia si coloana corespunzatoare
+2. Linear Regression
+    -parse_data_set_file: citirea tuturor datelor din fisier ca stringuri intr-un cell matrix
+    -prepare_for_regression: transformarea stringurilor in numere cu str2num(), respectiv codificarea 
+    stringurilor yes/no, furnished/unfurnished/semi-furnished
+    -parse_csv_file: am incercat csvread(), dar citea doar numere, readMatrix() si readTable() sunt doar 
+    in matlab asa ca am citit toate datele pe rand ca stringuri
+    -[linear|lasso|ridge]_regression_cost_function: formulele de la eroarea pentru regresia liniara si cu 
+    regularizare L1 si L2 din referintele teoretice
+    -gradient_descent: gasirea vectorului Theta optim care minimizeaza functia de cost prin metoda 
+    gradientului descendent(la fiecare iteratie se calculeaza gradientul in punctul curent de coordonate 
+    Theta, iar noul punct ales este in directia opusa gradientului*alpha)
+    -normal_equation: gasirea vectorului Theta optim din ecuatia Theta = (X'*X)^(-1)*X'*Y care poate fi 
+    rescrisa sub forma unui sistem liniar A*Theta = b, cu A = X'*X (pozitiv definita si simetrica) si 
+    b = X'*Y. Acest sistem este apoi rezolvat cu metoda gradientului conjugat(similara cu metoda 
+    gradientului descendent doar ca se aleg mai optim directia si scalarul cu care se modifica punctul 
+    de coordonate Theta la fiecare iteratie)
+3. Mist-101
+    -load_dataset: functia load()
+    -split_dataset: se face shuffle la liniile matricei X cu exemplele de antrenament si la vectorul Y 
+    ce contine rezultatele(label-urile) acestora, apoi se impart in doua parti in functie de procentaj * nr de exemple
+    -initialize_weights: se initializeaza o matrice cu valori aleatorii intre -epsilon si epsilon 
+    (calculat cu formula din pdf)
+    -cost_function: transformarea fiecarui element din Y(vectorul de rezultate) in vectorul de activari 
+    al layerului de output corespunzator;aplicarea formulelor de la forward propagation pentru a se 
+    ajunge la activarile ultimului layer cu care se caluleaza functia de cost; aplicarea formulelor de 
+    la backward propagation prin care se obtine gradientul parametrilor
+    -predict_classe: acelasi forward propagation ca la cost_function doar ca acum parametrul de weights 
+    contine coeficientii optimi care minimizeaza functia de cost obtinuti cu fmincg, la sfarsit se obin 
+    activarile layerului de output pentru fiecare test care se echivaleaza cu o clasa data de indicele 
+    perceptonului cu cea mai mare activare din layerul de output
